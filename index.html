@@ -1,13 +1,320 @@
-
 <!DOCTYPE html>
-<html>
-  
-<title>Talha Khalid</title>
+<html lang="en">
 <head>
-<style>
-</style>
-</head>  
+  <!-- ===== HEAD: settings the browser reads, not shown on the page ===== -->
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talha Khalid · AI Engineer & Game Developer</title>
+  <meta name="description" content="Portfolio of Talha Khalid: AI systems, LLM apps, RAG pipelines and games.">
+
+  <style>
+    /* ===== 1. COLOURS & FONTS ==========================================
+       Change these variables to restyle the whole site in one place. */
+    :root {
+      --bg: #fafaf7;          /* page background */
+      --card: #ffffff;        /* project card background */
+      --border: #e4e4de;
+      --text: #1c1e22;
+      --muted: #5b6270;       /* secondary text */
+      --accent: #2f5bd3;      /* links, highlights */
+      --chip: #eef1f6;        /* background of the small tech-stack pills */
+      --nav: rgba(250, 250, 247, 0.9); /* nav bar, slightly see-through */
+      --radius: 14px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    /* ===== 2. BASE LAYOUT ============================================== */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Keeps the content in a centred column, never wider than 960px */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== 3. TOP NAV ================================================== */
+    nav {
+      position: sticky; top: 0;
+      background: var(--nav);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .name { font-weight: 700; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); font-size: 15px; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* ===== 4. HERO (the big intro at the top) ========================= */
+    .hero { padding: 96px 0 64px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; }
+    .hero .role { color: var(--accent); font-weight: 600; margin: 0 0 20px; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 28px; }
+    .btn {
+      display: inline-block; padding: 10px 20px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text); margin-right: 10px; margin-bottom: 10px;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    /* ===== 5. SECTIONS ================================================= */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 28px; margin: 0 0 8px; }
+    section .intro { color: var(--muted); margin: 0 0 28px; }
+
+    /* ===== 6. PROJECT CARDS ============================================
+       "auto-fill, minmax(280px, 1fr)" = as many columns as fit,
+       each at least 280px wide. 1 column on phones, 3 on wide screens. */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card .tag { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { color: var(--muted); margin: 0 0 16px; flex-grow: 1; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .stack span { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+    .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+
+    /* ===== 7. SKILLS =================================================== */
+    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .skills .stack img { height: 20px; }
+    .skills h4 { margin: 0 0 8px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ===== 8. EXPERIENCE TIMELINE ====================================== */
+    .job { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .job:last-child { border-bottom: none; }
+    .job .when { color: var(--muted); white-space: nowrap; font-size: 15px; }
+    .job .what { color: var(--muted); font-size: 15px; }
+
+    /* ===== 9. FOOTER =================================================== */
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); }
+
+    /* ===== 10. PHONES ==================================================
+       Rules inside here only apply when the screen is narrower than 600px. */
+    @media (max-width: 600px) {
+      nav ul { gap: 14px; }
+      .hero { padding: 64px 0 40px; }
+      .job { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+
 <body>
-<h2><font face="helvetica">Hello. This is Talha. </font></h2>
+
+  <!-- ===== NAV: links jump to the sections below by their id ===== -->
+  <nav>
+    <div class="wrap">
+      <a class="name" href="#">Talha Khalid</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <h1>Hi, I'm Talha.</h1>
+      <p class="role">AI Engineer · Game Developer · Published Writer</p>
+      <p>I build complete AI systems end to end: LLM apps, RAG pipelines, and document
+         intelligence, mostly for legal and enterprise use. I also make games, and I write fiction.</p>
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="https://github.com/talha0766">GitHub</a>
+      <a class="btn" href="mailto:talha0766@gmail.com">Email me</a>
+    </header>
+
+    <!-- ===== PROJECTS =====
+         To add a project: copy one whole <article class="card"> ... </article>
+         block, paste it inside the grid, and change the text and links. -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="intro">Things I've built. Live demos where I have them.</p>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="tag">AI · Health</div>
+          <h3>Prescription Analysis Assistant</h3>
+          <p>Reads a photo of a prescription, pulls out patient, doctor and medicine details,
+             and explains them aloud in Urdu.</p>
+          <div class="stack"><span>Flask</span><span>LLMs</span><span>OCR</span><span>WebSocket TTS</span></div>
+          <div class="links">
+            <a href="https://prescription-analyzer-781747738589.us-central1.run.app/">Live demo →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">AI · Legal</div>
+          <h3>Legal Q&amp;A Assistant</h3>
+          <p>Answers questions about uploaded documents using RAG, with chat history and a REST API.</p>
+          <div class="stack"><span>Flask</span><span>RAG</span><span>TF-IDF</span><span>Cosine similarity</span></div>
+          <div class="links">
+            <a href="https://document-qa-app-gaw7wbufga-uc.a.run.app/">Live demo →</a>
+            <a href="https://www.youtube.com/watch?v=9ARKMEyH7aA">Video</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">AI · Legal</div>
+          <h3>Legal Template Generator</h3>
+          <p>Sorts legal PDFs into categories and generates standard, editable templates from them.</p>
+          <div class="stack"><span>Flask</span><span>Gemini 2.0 Flash</span><span>PDF parsing</span></div>
+          <!-- No public link yet. Add a <div class="links"> like the ones above when you have one. -->
+        </article>
+
+        <article class="card">
+          <div class="tag">Game</div>
+          <h3>Rickshaw Runner</h3>
+          <p>Endless runner with sprite animation, procedurally placed obstacles and custom physics.
+             Plays in the browser.</p>
+          <div class="stack"><span>Pygame</span><span>Asyncio</span></div>
+          <div class="links">
+            <!-- Relative link: points to the games/ folder in this same repo -->
+            <a href="games/rickshaw_runner/game.html">Play it →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Game</div>
+          <h3>Battle Tanks</h3>
+          <p>Turn-based two-player artillery game driven by real projectile-motion math.</p>
+          <div class="stack"><span>Pygame</span><span>Trigonometry</span></div>
+          <div class="links">
+            <a href="https://github.com/talha0766/Tank-war">Code →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Game · Strategy</div>
+          <h3>Risk</h3>
+          <p>A Risk-style territory conquest game against AI opponents, with card trading and modifier cards.</p>
+          <div class="stack"><span>Flask</span><span>JavaScript</span></div>
+          <div class="links">
+            <a href="https://github.com/talha0766/risk-game">Code →</a>
+          </div>
+        </article>
+
+        <!-- ===== NEWER PROJECTS =====
+             These aren't in your README yet. Fix the wording, add links,
+             or delete any you don't want to show publicly. -->
+
+        <article class="card">
+          <div class="tag">AI · RAG</div>
+          <h3>Document Chatbot</h3>
+          <p>Chat with your own documents: retrieval over a vector store, answers grounded in the source.</p>
+          <div class="stack"><span>Flask</span><span>Chroma</span><span>Gemini</span></div>
+        </article>
+
+        <article class="card">
+          <div class="tag">AI · Hiring</div>
+          <h3>Interview Assistant</h3>
+          <p>Helps the interviewer side of a job interview, powered by Gemini.</p>
+          <div class="stack"><span>Gemini</span></div>
+        </article>
+
+        <article class="card">
+          <div class="tag">AI · Avatars</div>
+          <h3>Talking Avatar Chatbot</h3>
+          <p>A chatbot with a face: a photo-based talking avatar plus a separate 3D version.</p>
+          <div class="stack"><span>TalkingHead</span><span>3D</span></div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Tools</div>
+          <h3>Tab Q&amp;A Assistant</h3>
+          <p>Chrome extension that answers questions about the page you're on, with a native macOS response window.</p>
+          <div class="stack"><span>Chrome extension</span><span>Python</span><span>Gemini</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <p class="intro">What I work with day to day.</p>
+      <!-- Badges copied from the profile README. Each <img> is one shields.io badge. -->
+      <div class="skills">
+        <div><h4>Languages</h4><div class="stack">
+          <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python">
+          <img src="https://img.shields.io/badge/JavaScript-F0DB4F?logo=javascript&logoColor=323330" alt="JavaScript">
+          <img src="https://img.shields.io/badge/HTML%2FCSS-E34F26?logo=html5&logoColor=white" alt="HTML/CSS">
+        </div></div>
+        <div><h4>AI / ML</h4><div class="stack">
+          <img src="https://img.shields.io/badge/LLMs-412991?logo=openai&logoColor=white" alt="LLMs">
+          <img src="https://img.shields.io/badge/RAG-6741D9" alt="RAG">
+          <img src="https://img.shields.io/badge/NLP-2563EB" alt="NLP">
+          <img src="https://img.shields.io/badge/Google_Gemini_API-8E75B2?logo=googlegemini&logoColor=white" alt="Gemini API">
+          <img src="https://img.shields.io/badge/TF--IDF-0D9488" alt="TF-IDF">
+          <img src="https://img.shields.io/badge/Naive_Bayes-0D9488" alt="Naive Bayes">
+          <img src="https://img.shields.io/badge/Embeddings-7C3AED" alt="Embeddings">
+          <img src="https://img.shields.io/badge/Vector_Search-2563EB" alt="Vector Search">
+        </div></div>
+        <div><h4>Web</h4><div class="stack">
+          <img src="https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white" alt="Flask">
+          <img src="https://img.shields.io/badge/REST_APIs-009688" alt="REST APIs">
+          <img src="https://img.shields.io/badge/WebSockets-010101" alt="WebSockets">
+          <img src="https://img.shields.io/badge/Async_Processing-7C3AED" alt="Async Processing">
+        </div></div>
+        <div><h4>Data</h4><div class="stack">
+          <img src="https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white" alt="Pandas">
+          <img src="https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white" alt="NumPy">
+          <img src="https://img.shields.io/badge/Matplotlib-11557C" alt="Matplotlib">
+        </div></div>
+        <div><h4>Games</h4><div class="stack">
+          <img src="https://img.shields.io/badge/Pygame-3776AB?logo=python&logoColor=white" alt="Pygame">
+          <img src="https://img.shields.io/badge/Asyncio-306998?logo=python&logoColor=white" alt="Asyncio">
+          <img src="https://img.shields.io/badge/Physics_Simulation-8E44AD" alt="Physics Simulation">
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div><strong>Game Developer</strong>, RVBY Studios<div class="what">Built 2D games with custom physics and mechanics.</div></div>
+        <div class="when">Oct 2025 – Jun 2026</div>
+      </div>
+      <div class="job">
+        <div><strong>AI Engineer</strong>, Bluescarf AI<div class="what">Built LLM and document-processing apps for legal and medical use.</div></div>
+        <div class="when">Jul 2025 – Oct 2025</div>
+      </div>
+      <div class="job">
+        <div><strong>Author</strong>, University of Iowa International Writing Program<div class="what">Published short story <em>Homeward Bound</em>.</div></div>
+        <div class="when">2021 – 2022</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== CONTACT / FOOTER ===== -->
+  <footer id="contact">
+    <div class="wrap">
+      <p>Get in touch: <a href="mailto:talha0766@gmail.com">talha0766@gmail.com</a> ·
+         <a href="https://github.com/talha0766">GitHub</a></p>
+      <p>© 2026 Talha Khalid</p>
+    </div>
+  </footer>
 
 </body>
+</html>
